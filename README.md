@@ -1,59 +1,59 @@
-Before you start sorry for my English. It is not my real language.
+Before you start sorry for my English mistakes. It is not my main language.
 # Website Health Tracker
 
-A small Flask app I maked for checking if a website is working and how fast is it. You are writing some links and it is telling you the situation, the answering time, and some other things like when the SSL certificate is finishing.
+A small Flask app I made to check if a website is working and how fast it responds. You can enter some website links, and it shows their status, response time, and other information like when their SSL certificate expires.
 
-I am still working on it, so some things are missing (look at the bottom).
+I am still working on this project, so some features are missing (you can see them at the bottom).
 
 ## How to use it
 
-You need to get Python 3.
+You need to have Python 3 installed.
 
-```
-git clone https://github.com/gkaslan/.git
-cd Website-Tracker2
+```bash
+git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
+cd YOUR-REPO
 pip install -r requirements.txt
 python app.py
 ```
 
-Then enter to http://127.0.0.1:5000 in your browser. On Windows you can also just click two times on `start.bat`, it prepares everything and open the page for you.
+Then open http://127.0.0.1:5000 in your browser. On Windows, you can also double-click `start.bat`. It prepares everything and opens the page automatically.
 
-You can also us it from terminal if you only want the simple control:
+You can also use it from the terminal if you only want a simple status check:
 
-```
+```bash
 python main.py example.com github.com
 ```
 
 ## What is inside
 
-The site is having three pages.
+The website has three pages.
 
-**Check** (the main page): paste one link for each line. For every one it showed UP, REDIRECT, BLOCKED or DOWN, the status code, how long it taked, and a short explaining of what is that meaning. I separated BLOCKED from DOWN because some sites returned 403 when they are not liking bots, and that is not meaning the site is really broken.
+**Check (main page):** Enter one website link per line. For each website, it shows UP, REDIRECT, BLOCKED or DOWN, its status code, response time, and a short explanation of what the result means. I separated BLOCKED from DOWN because some websites return 403 when they don't allow bots. This doesn't always mean that the website is broken.
 
-**Performance analysis**: for one link, it measured DNS, TCP connect, TLS handshake, time to first byte and full loading time. It also looked at page size, compression, redirects, caching, HTTPS, security headers and how many days are staying on the SSL certificate. At the finish it gived a point over 100. The point is just my own simple system (good = 1 point, warning = half, bad = 0), so don't take it very serious.
+**Performance analysis:** For one website, it measures DNS, TCP connection, TLS handshake, time to first byte, and full loading time. It also checks page size, compression, redirects, caching, HTTPS, security headers, and how many days are left until the SSL certificate expires. At the end, it gives a score out of 100. The score is based on my own simple system (good = 1 point, warning = half a point, bad = 0), so it shouldn't be taken too seriously.
 
-**History**: every control from the main page is saving in `results.csv`. This page showed working percent and answering time for each site, plus the last 20 controls.
+**History:** Every check from the main page is saved in `results.csv`. This page shows the uptime percentage and average response time for each website, as well as the last 20 checks.
 
 ## Files
 
-- `main.py` is doing the basic status control and working alone in terminal
-- `analyze.py` is doing the performance analysis
-- `app.py` is the app
-- `start.bat` is the Windows starter
+- `main.py` handles basic website status checks and works independently in the terminal.
+- `analyze.py` handles performance analysis.
+- `app.py` runs the Flask application.
+- `start.bat` is the Windows startup file.
 
-## Things for knowing
+## Things to know
 
-- Sites behind Cloudflare or similar can blok the request. The tool just saying it is BLOCKED, it is not trying to pass around it.
-- The numbers comed from only one request from my own computer, so they are changing depending on your internet and the hour of the day. They are like a photo, not a real test.
-- It sended one request for each control. It is not a load tester and shouldn't using for disturbing sites.
-- It is only meaned to working in local for now. Before putting it online I need closing requests to local/private addresses, or someone can using it for looking inside the server's network.
+- Websites using Cloudflare or similar services may block the request. The tool only reports BLOCKED and doesn't try to bypass these protections.
+- The results come from only one request made from my own computer, so they can change depending on your internet connection and the time of day. They are more like a snapshot than a complete test.
+- The tool sends one request for each check. It is not a load tester and shouldn't be used to disturb websites.
+- For now, it is only designed to work locally. Before putting it online, I need to block requests to local and private addresses, otherwise someone could use it to access parts of the server's network.
 
-## Still for doing
+## Still to do
 
-- checking if a page is having a certain text
-- saving a list of loved sites
-- automatic controls in every few minutes
-- a graphic for answering times
-- closing local addresses and putting it somewhere
+- Check if a page contains specific text.
+- Save a list of favorite websites.
+- Add automatic checks every few minutes.
+- Add a graph for response times.
+- Block local addresses and deploy the application somewhere.
 
-I counted my time with [Hackatime](https://hackatime.hackclub.com).
+I tracked my coding time with [Hackatime](https://hackatime.hackclub.com/)..
