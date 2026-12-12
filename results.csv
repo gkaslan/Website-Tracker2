@@ -1,0 +1,7 @@
+timestamp,url,status,code,ms,detail
+2026-12-07T17:56:00,https://example.com,UP,200,630,
+2026-12-07T17:56:00,https://google.com,REDIRECT,301,598,
+2026-12-07T19:41:55,https://google.com,REDIRECT,301,642,,Site başka bir adrese yönlendiriyor (301: Kalıcı yönlendirme)
+2026-12-07T19:42:07,https://gmail.com,REDIRECT,301,415,,Site başka bir adrese yönlendiriyor (301: Kalıcı yönlendirme)
+2026-12-07T19:42:20,https://app.scholege.us/,UP,200,684,,Site çalışıyor (200: Tamam)
+2026-12-07T19:48:54,https://google.com,REDIRECT,301,589,,Site başka bir adrese yönlendiriyor (301: Kalıcı yönlendirme)
